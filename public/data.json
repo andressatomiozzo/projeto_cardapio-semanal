@@ -1,0 +1,75 @@
+[
+  {
+    "id": "rec-1",
+    "title": "Frango Grelhado com Legumes Salteados",
+    "prepTime": "30 min",
+    "servings": 2,
+    "category": "Almoço / Jantar",
+    "instructions": "Tempere o peito de frango com alho, limão, sal e pimenta. Grelhe em frigideira antiaderente com um fio de azeite até dourar. Na mesma frigideira, salteie o brócolis e a cenoura em rodelas até ficarem al dente.",
+    "ingredients": [
+      { "name": "Peito de frango", "quantity": 300, "unit": "g", "category": "Açougue & Ovos" },
+      { "name": "Brócolis", "quantity": 150, "unit": "g", "category": "Hortifruti" },
+      { "name": "Cenoura", "quantity": 1, "unit": "un", "category": "Hortifruti" },
+      { "name": "Azeite de oliva", "quantity": 1, "unit": "colher", "category": "Mercearia" },
+      { "name": "Alho", "quantity": 2, "unit": "un", "category": "Hortifruti" }
+    ]
+  },
+  {
+    "id": "rec-2",
+    "title": "Omelete Proteica de Espinafre e Queijo",
+    "prepTime": "15 min",
+    "servings": 1,
+    "category": "Café / Lanche / Jantar",
+    "instructions": "Bata os ovos com uma pitada de sal e orégano. Despeje em frigideira untada em fogo baixo, adicione as folhas de espinafre e o queijo minas picado. Dobre ao meio quando firmar.",
+    "ingredients": [
+      { "name": "Ovos", "quantity": 3, "unit": "un", "category": "Açougue & Ovos" },
+      { "name": "Espinafre", "quantity": 50, "unit": "g", "category": "Hortifruti" },
+      { "name": "Queijo minas padrão", "quantity": 40, "unit": "g", "category": "Laticínios" },
+      { "name": "Azeite de oliva", "quantity": 1, "unit": "colher", "category": "Mercearia" }
+    ]
+  },
+  {
+    "id": "rec-3",
+    "title": "Overnight Oats de Banana e Chia",
+    "prepTime": "10 min",
+    "servings": 1,
+    "category": "Café da Manhã",
+    "instructions": "Em um pote com tampa, misture a aveia, a chia, o leite e a canela. Deixe na geladeira durante a noite. Pela manhã, finalize com a banana fatiada por cima.",
+    "ingredients": [
+      { "name": "Aveia em flocos", "quantity": 40, "unit": "g", "category": "Mercearia" },
+      { "name": "Leite integral ou vegetal", "quantity": 150, "unit": "ml", "category": "Laticínios" },
+      { "name": "Semente de chia", "quantity": 1, "unit": "colher", "category": "Mercearia" },
+      { "name": "Banana prata", "quantity": 1, "unit": "un", "category": "Hortifruti" }
+    ]
+  },
+  {
+    "id": "rec-4",
+    "title": "Carne Moída com Purê de Batata Doce",
+    "prepTime": "40 min",
+    "servings": 2,
+    "category": "Almoço / Jantar",
+    "instructions": "Cozinhe a batata doce descascada até ficar macia e amasse com um pouco de leite e sal. Refogue a carne moída com cebola, alho e molho de tomate natural até apurar.",
+    "ingredients": [
+      { "name": "Patinho moído", "quantity": 300, "unit": "g", "category": "Açougue & Ovos" },
+      { "name": "Batata doce", "quantity": 300, "unit": "g", "category": "Hortifruti" },
+      { "name": "Cebola", "quantity": 1, "unit": "un", "category": "Hortifruti" },
+      { "name": "Alho", "quantity": 2, "unit": "un", "category": "Hortifruti" },
+      { "name": "Molho de tomate", "quantity": 100, "unit": "ml", "category": "Mercearia" }
+    ]
+  },
+  {
+    "id": "rec-5",
+    "title": "Salada Completa de Grão-de-Bico e Atum",
+    "prepTime": "15 min",
+    "servings": 2,
+    "category": "Almoço / Jantar",
+    "instructions": "Misture o grão-de-bico cozido, o atum escorrido, tomate-cereja cortado ao meio, cebola picada e cheiro-verde. Tempere com azeite, limão e sal.",
+    "ingredients": [
+      { "name": "Grão-de-bico cozido", "quantity": 200, "unit": "g", "category": "Mercearia" },
+      { "name": "Atum em lata", "quantity": 1, "unit": "un", "category": "Mercearia" },
+      { "name": "Tomate-cereja", "quantity": 100, "unit": "g", "category": "Hortifruti" },
+      { "name": "Cebola", "quantity": 0.5, "unit": "un", "category": "Hortifruti" },
+      { "name": "Azeite de oliva", "quantity": 2, "unit": "colher", "category": "Mercearia" }
+    ]
+  }
+]

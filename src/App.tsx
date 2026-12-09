@@ -1,11 +1,13 @@
-import React from 'react'
+import React from "react";
+import { UserProvider } from "./context/recipesContext";
+import Testes from "./Testes";
 
 const App = () => {
   return (
-    <div>
-      
-    </div>
-  )
-}
+    <UserProvider>
+      <Testes />
+    </UserProvider>
+  );
+};
 
-export default App
+export default App;
