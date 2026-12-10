@@ -14,7 +14,14 @@ export const useRecipesContext = () => {
 };
 
 export const UserProvider = ({ children }: PropsWithChildren) => {
-  const [cardapio, setCardapio] = React.useState<Record<string, string>>({});
+  const [cardapio, setCardapio] = React.useState<Record<string, string>>(() => {
+    const saved = localStorage.getItem("cardapio");
+    return saved ? JSON.parse(saved) : {};
+  });
 
+  React.useEffect(() => {
+    localStorage.setItem("cardapio", JSON.stringify(cardapio));
+  }, [cardapio]);
+  
   return <RecipesContext.Provider value={{ cardapio, setCardapio }}>{children}</RecipesContext.Provider>;
 };
