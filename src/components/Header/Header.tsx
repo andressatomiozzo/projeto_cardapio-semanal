@@ -8,34 +8,36 @@ const linkActiveStyles = "text-violet-900 bg-white shadow";
 
 const Header = () => {
   return (
-    <header className="p-3 flex flex-col justify-between sm:flex-row">
-      <h1 className="text-violet-900 text-xl text-center font-bold mb-2 py-2">Cardápio e Mercado para a semana</h1>
-      <nav>
-        <ul className="flex justify-between bg-neutral-50 p-1.25 mb-2 rounded-xl border border-neutral-300">
-          <li>
-            <NavLink to="/" className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : ""}`}>
-              <Calendar className="size-4" /> Cardápio
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/receita"
-              className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : "text-neutral-700"}`}
-            >
-              <BookOpen className="size-4" /> Receita
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/compras"
-              className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : "text-neutral-700"}`}
-            >
-              <ShoppingCart className="size-4" />
-              Compras
-            </NavLink>
-          </li>
-        </ul>
-      </nav>
+    <header className="bg-white">
+      <div className="p-3 flex flex-col justify-between sm:flex-row">
+        <h1 className="text-violet-900 text-xl text-center font-bold mb-2 py-2">Cardápio e Mercado para a semana</h1>
+        <nav>
+          <ul className="flex justify-between bg-neutral-50 p-1.25 mb-2 rounded-xl border border-neutral-300">
+            <li>
+              <NavLink to="/" className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : ""}`}>
+                <Calendar className="size-4" /> Cardápio
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/receita"
+                className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : "text-neutral-700"}`}
+              >
+                <BookOpen className="size-4" /> Receita
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/compras"
+                className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : "text-neutral-700"}`}
+              >
+                <ShoppingCart className="size-4" />
+                Compras
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 };

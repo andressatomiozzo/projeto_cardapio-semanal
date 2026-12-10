@@ -11,7 +11,7 @@ const Menu = () => {
   const { cardapio, setCardapio } = useRecipesContext();
 
   return (
-    <main className="bg-violet-50 p-4 flex flex-col">
+    <main className="bg-p-50 p-4 flex flex-col">
       <div className="bg-white border border-neutral-200 rounded-xl p-4 flex flex-col justify-between gap-4 items-center md:flex-row">
         <h2 className="text-xl text-center font-semibold">Planejamento da Semana</h2>
         <div className="flex flex-col gap-2 xs:flex-row">

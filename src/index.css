@@ -5,5 +5,13 @@
 }
 
 @layer base {
+  main > *, header > * {
+    max-width: 1500px;
+    width: 100%;
+    margin: 0px auto;
+  }
 
+  body {
+    background-color: #fdf2f8;
+  }
 }
