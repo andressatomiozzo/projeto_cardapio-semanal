@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import React from "react";
-import { BookOpen, Calendar, ShoppingCart } from "lucide-react";
+import { BookOpen, Calendar, List, ShoppingCart } from "lucide-react";
 
 const linkBaseStyles =
   "flex items-center gap-2 py-1 px-2 border border-transparent hover:border-violet-800 hover:bg-white rounded-md";
@@ -20,10 +20,10 @@ const Header = () => {
             </li>
             <li>
               <NavLink
-                to="/receita"
+                to="/outros"
                 className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : "text-neutral-700"}`}
               >
-                <BookOpen className="size-4" /> Receita
+                <List className="size-4" /> Outros
               </NavLink>
             </li>
             <li>

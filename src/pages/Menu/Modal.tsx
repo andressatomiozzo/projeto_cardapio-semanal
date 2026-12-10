@@ -1,6 +1,6 @@
 import React from "react";
 import { useRecipesContext } from "../../context/recipesContext";
-import { recipes } from "../../recipes";
+import { recipes } from "../../content/recipes";
 import { Dot, Trash, X } from "lucide-react";
 
 type IModal = {
@@ -15,9 +15,9 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
   let option;
   if (openType) option = recipes.filter((r) => r.category.includes(openType));
 
-  function escolher(id: number) {
+  function escolher(name: string) {
     if (!openCell) return;
-    setCardapio({ ...cardapio, [openCell]: id });
+    setCardapio({ ...cardapio, [openCell]: name });
     setOpenCell(null);
   }
 
@@ -49,7 +49,7 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
             {option &&
               option.map((r) => (
                 <li key={r.id} className="w-full py-1 rounded bg-gray-100">
-                  <button onClick={() => escolher(r.id)} className="w-full text-left flex">
+                  <button onClick={() => escolher(r.name)} className="w-full text-left flex">
                     <Dot />
                     {r.name}
                   </button>

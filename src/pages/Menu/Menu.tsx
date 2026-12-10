@@ -1,14 +1,13 @@
 import { Sparkles, Trash } from "lucide-react";
 import React from "react";
 import Button from "../../components/ui/Button";
-import { recipes } from "../../recipes";
+import { recipes } from "../../content/recipes";
 import { useRecipesContext } from "../../context/recipesContext";
 import Table from "./Table";
 import Modal from "./Modal";
 
 const Menu = () => {
   const [openCell, setOpenCell] = React.useState<string | null>(null);
-  const { cardapio, setCardapio } = useRecipesContext();
 
   return (
     <main className="bg-p-50 p-4 flex flex-col">
@@ -27,8 +26,8 @@ const Menu = () => {
           />
         </div>
       </div>
-      <Table setOpenCell={setOpenCell}/>
-      <Modal openCell={openCell} setOpenCell={setOpenCell}/>
+      <Table setOpenCell={setOpenCell} />
+      <Modal openCell={openCell} setOpenCell={setOpenCell} />
     </main>
   );
 };

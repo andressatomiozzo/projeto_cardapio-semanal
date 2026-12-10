@@ -1,5 +1,5 @@
 import React from "react";
-import { recipes } from "../../recipes";
+import { recipes } from "../../content/recipes";
 import { useRecipesContext } from "../../context/recipesContext";
 
 type ITable = {
@@ -33,16 +33,24 @@ const Table = ({ setOpenCell }: ITable) => {
         </thead>
         <tbody className="flex flex-col gap-1 ">
           {MEALS.map((meal) => (
-            <tr key={meal.type} className="grid grid-cols-[4rem_repeat(7,12rem)] sm:grid-cols-[5rem_repeat(7,12rem)] gap-1 w-full">
+            <tr
+              key={meal.type}
+              className="grid grid-cols-[4rem_repeat(7,12rem)] sm:grid-cols-[5rem_repeat(7,12rem)] gap-1 w-full"
+            >
               <td className="bg-amber-50 sticky left-0 z-10 p-1 sm:px-3 font-semibold text-right ring-4 ring-amber-50">
                 {meal.name}
               </td>
-              {DAYS.map((dia, i) => {
+              {DAYS.map((_, i) => {
                 const key = `${i}-${meal.type}`;
-                const receita = recipes.find((r) => r.id === cardapio[key]);
+                const receita = recipes.find((r) => r.name === cardapio[key]);
                 return (
-                  <td key={key} >
-                    <button onClick={() => setOpenCell(key)} className="bg-white text-center shadow p-1 rounded-md cursor-pointer w-full">{receita ? receita.name : "+"}</button>
+                  <td key={key}>
+                    <button
+                      onClick={() => setOpenCell(key)}
+                      className="bg-white text-center shadow p-1 rounded-md cursor-pointer w-full"
+                    >
+                      {receita ? receita.name : "+"}
+                    </button>
                   </td>
                 );
               })}

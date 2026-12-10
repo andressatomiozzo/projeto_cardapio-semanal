@@ -1,63 +1,41 @@
 import React from "react";
 import { useRecipesContext } from "../../context/recipesContext";
-import { recipes } from "../../recipes";
-
-function formatar(qtd: number, un: string) {
-  if (un === "g" && qtd >= 1000) return `${qtd / 1000} kg`;
-  if (un === "ml" && qtd >= 1000) return `${qtd / 1000} L`;
-  if (un === "un") return `${Math.ceil(qtd)} un`;
-  return `${qtd} ${un}`;
-}
+import { recipes } from "../../content/recipes";
+import Categories from "./Categories";
 
 const GroceryShopping = () => {
   const lista: Record<string, number> = {};
   const { cardapio } = useRecipesContext();
 
-  const [comprados, setComprados] = React.useState<Record<string, boolean>>({});
-
-  Object.values(cardapio).forEach((idReceita) => {
-    const recipe = recipes.find((r) => r.id === idReceita);
+  Object.values(cardapio).forEach((nomeReceita) => {
+    const recipe = recipes.find((r) => r.name === nomeReceita);
     if (!recipe || !recipe.ingredients) return;
     recipe.ingredients.forEach((ing) => {
-      const key = ing.name + "|" + ing.un;
+      const key = ing.name + "|" + ing.un + "|" + ing.category;
       lista[key] = (lista[key] || 0) + ing.qtd;
     });
   });
 
   const itens = Object.entries(lista)
     .map(([chave, qtd]) => {
-      const [nome, un] = chave.split("|");
-      return { chave, nome, un, qtd };
+      const [name, un, category] = chave.split("|");
+      return { chave, name, un, qtd, category };
     })
-    .sort((a, b) => a.nome.localeCompare(b.nome));
+    .sort((a, b) => a.name.localeCompare(b.name));
 
-  function marcar(chave: string) {
-    setComprados({ ...comprados, [chave]: !comprados[chave] });
-  }
   return (
-    <div>
-      <h2>Lista de compras</h2>
-      {itens.length === 0 ? (
-        <p>Escolha receitas no cardápio para montar a lista.</p>
-      ) : (
-        <ul>
-          {itens.map((item) => (
-            <li key={item.chave}>
-              <label>
-                <input type="checkbox" checked={!!comprados[item.chave]} onChange={() => marcar(item.chave)} />
-                <span
-                  style={{
-                    textDecoration: comprados[item.chave] ? "line-through" : "none",
-                  }}
-                >
-                  {item.nome} ({formatar(item.qtd, item.un)})
-                </span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <main className="p-4">
+      <div className="bg-white px-4 py-2 rounded-xl border border-gray-300">
+        <h2 className="text-xl text-center font-semibold">Lista de compras - Comida</h2>
+
+        {itens.length === 0 && <p>Escolha receitas no cardápio para montar a lista.</p>}
+
+        <Categories category="Açougue & Ovos" itens={itens} />
+        <Categories category="Hortifruti" itens={itens} />
+        <Categories category="Laticínios" itens={itens} />
+        <Categories category="Mercearia" itens={itens} />
+      </div>
+    </main>
   );
 };
 
