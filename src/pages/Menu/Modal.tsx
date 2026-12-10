@@ -1,6 +1,7 @@
 import React from "react";
 import { useRecipesContext } from "../../context/recipesContext";
 import { recipes } from "../../recipes";
+import { Dot, Trash, X } from "lucide-react";
 
 type IModal = {
   openCell: string | null;
@@ -29,17 +30,32 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
   }
   if (openCell)
     return (
-      <div>
-        <div>
-          <h2>Escolha uma receita</h2>
-          {option &&
-            option.map((r) => (
-              <button key={r.id} onClick={() => escolher(r.id)}>
-                {r.name}
+      <div className="absolute top-0 left-0 w-full h-full bg-[#00000055] z-40 flex">
+        <div className="bg-white rounded-md w-80 py-2 px-4 m-auto flex flex-col gap-2">
+          <div className="flex justify-between items-center">
+            <h2 className="font-semibold">Escolha uma receita</h2>
+            <div className="*:p-2">
+              {cardapio[openCell] && (
+                <button onClick={remove}>
+                  <Trash className="size-4" />
+                </button>
+              )}
+              <button onClick={() => setOpenCell(null)}>
+                <X className="size-4" />
               </button>
-            ))}
-          {cardapio[openCell] && <button onClick={remove}>Remover escolha</button>}
-          <button onClick={() => setOpenCell(null)}>Fechar</button>
+            </div>
+          </div>
+          <ul className="flex flex-col items-center gap-1 mb-2 max-h-80 overflow-y-scroll">
+            {option &&
+              option.map((r) => (
+                <li key={r.id} className="w-full py-1 rounded bg-gray-100">
+                  <button onClick={() => escolher(r.id)} className="w-full text-left flex">
+                    <Dot />
+                    {r.name}
+                  </button>
+                </li>
+              ))}
+          </ul>
         </div>
       </div>
     );

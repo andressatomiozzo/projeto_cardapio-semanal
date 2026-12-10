@@ -18,5 +18,104 @@ export const recipes = [
       { name: "carne moída", qtd: 120, un: "g" },
     ],
   },
+  {
+    id: 3,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 4,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 5,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 6,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 7,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 8,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 9,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id:10,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 11,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 12,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
+  {
+    id: 13,
+    category: "almoco",
+    name: "Macarrão ao molho branco",
+    ingrediingredientsentes: [
+      { name: "macarrão", qtd: 100, un: "g" },
+      { name: "carne moída", qtd: 120, un: "g" },
+    ],
+  },
   // ...as outras receitas
 ];
