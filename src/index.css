@@ -1,11 +1,9 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    /* color: #fff; */
-  }
-
-  a {
-  /* color: #404040; */
+@theme {
+  --breakpoint-xs: 30rem;
 }
+
+@layer base {
+
 }

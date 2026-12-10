@@ -1,14 +1,25 @@
 import { Sparkles, Trash } from "lucide-react";
 import React from "react";
 import Button from "../../components/ui/Button";
+import { recipes } from "../../recipes";
+import { useRecipesContext } from "../../context/recipesContext";
+import Table from "./Table";
+import Modal from "./Modal";
 
 const Menu = () => {
+  const [openCell, setOpenCell] = React.useState<string | null>(null);
+  const { cardapio, setCardapio } = useRecipesContext();
+
   return (
-    <main className="bg-olive-100 p-4 flex flex-col">
-      <div className="bg-white border border-neutral-200 rounded-xl p-4">
-        <h2 className="text-xl text-center font-semibold mb-4">Planejamento da Semana</h2>
-        <div className="flex flex-col gap-2">
-          <Button icon={Sparkles} text="Preencher com o padrão" className="border-green-300 bg-green-50 text-green-900 hover:bg-green-100" />
+    <main className="bg-violet-50 p-4 flex flex-col">
+      <div className="bg-white border border-neutral-200 rounded-xl p-4 flex flex-col justify-between gap-4 items-center md:flex-row">
+        <h2 className="text-xl text-center font-semibold">Planejamento da Semana</h2>
+        <div className="flex flex-col gap-2 xs:flex-row">
+          <Button
+            icon={Sparkles}
+            text="Preencher com o padrão"
+            className="border-green-300 bg-green-50 text-green-900 hover:bg-green-100"
+          />
           <Button
             icon={Trash}
             text="Limpar semana"
@@ -16,7 +27,8 @@ const Menu = () => {
           />
         </div>
       </div>
-      <ul></ul>
+      <Table setOpenCell={setOpenCell}/>
+      <Modal openCell={openCell} setOpenCell={setOpenCell}/>
     </main>
   );
 };

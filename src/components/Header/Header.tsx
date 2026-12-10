@@ -3,15 +3,15 @@ import React from "react";
 import { BookOpen, Calendar, ShoppingCart } from "lucide-react";
 
 const linkBaseStyles =
-  "flex items-center gap-2 py-1 px-2 border border-transparent hover:border-emerald-800 hover:bg-white rounded-md";
-const linkActiveStyles = "text-emerald-900 bg-white shadow";
+  "flex items-center gap-2 py-1 px-2 border border-transparent hover:border-violet-800 hover:bg-white rounded-md";
+const linkActiveStyles = "text-violet-900 bg-white shadow";
 
 const Header = () => {
   return (
-    <header className="p-3">
-      <h1 className="text-emerald-900 text-xl text-center font-bold mb-2">Cardápio e Mercado para a semana</h1>
+    <header className="p-3 flex flex-col justify-between sm:flex-row">
+      <h1 className="text-violet-900 text-xl text-center font-bold mb-2 py-2">Cardápio e Mercado para a semana</h1>
       <nav>
-        <ul className="flex justify-between bg-neutral-100 p-1.25 rounded-xl border border-neutral-300">
+        <ul className="flex justify-between bg-neutral-50 p-1.25 mb-2 rounded-xl border border-neutral-300">
           <li>
             <NavLink to="/" className={({ isActive }) => `${linkBaseStyles} ${isActive ? linkActiveStyles : ""}`}>
               <Calendar className="size-4" /> Cardápio
