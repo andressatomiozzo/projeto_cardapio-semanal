@@ -45,10 +45,10 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
               </button>
             </div>
           </div>
-          <ul className="flex flex-col items-center gap-1 mb-2 max-h-80 overflow-y-scroll">
+          <ul className="flex flex-col items-center gap-1 mb-2 max-h-80 overflow-y-scroll scrollbar-thin">
             {option &&
               option.map((r) => (
-                <li key={r.id} className="w-full py-1 rounded bg-gray-100">
+                <li key={r.name} className="w-full py-1 rounded bg-gray-100">
                   <button onClick={() => escolher(r.name)} className="w-full text-left flex">
                     <Dot />
                     {r.name}

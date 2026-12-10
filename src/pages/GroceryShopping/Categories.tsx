@@ -16,6 +16,7 @@ function formatar(qtd: number, un: string) {
   if (un === "g" && qtd >= 1000) return `${qtd / 1000} kg`;
   if (un === "ml" && qtd >= 1000) return `${qtd / 1000} L`;
   if (un === "un") return `${Math.ceil(qtd)} un`;
+  if (un === "col") return `${Math.ceil(qtd)} col`;
   return `${qtd} ${un}`;
 }
 

@@ -34,21 +34,28 @@ const Categories = () => {
   return (
     <>
       <button onClick={() => setHidden((prev: false) => !prev)} className="*:size-4 absolute top-2 right-3 p-2">
-        {hidden ? <Eye /> : <EyeOff />}
+        {hidden ? <EyeOff /> : <Eye />}
       </button>
       {categories.map(([category, items]) => (
         <div key={category} className="my-2">
+          {items.filter((item) => !checked.includes(`${category}-${item}`)).length === 0 && hidden ? null : 
           <h3 className="font-semibold capitalize">
             <button
               type="button"
               className="cursor-pointer capitalize w-full text-left flex items-center justify-between"
               aria-expanded={!closed.includes(category)}
               onClick={() => toggleCategory(category)}
+              style={{
+                textDecoration:
+                  items.filter((item) => !checked.includes(`${category}-${item}`)).length === 0
+                    ? "line-through"
+                    : "none",
+              }}
             >
               {category}
               <ChevronDown className="size-4" />
             </button>
-          </h3>
+          </h3>}
 
           <ul hidden={closed.includes(category)}>
             {hidden

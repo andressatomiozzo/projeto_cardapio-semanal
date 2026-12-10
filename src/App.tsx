@@ -5,7 +5,7 @@ import { UserProvider } from "./context/recipesContext";
 import Testes from "./Testes";
 import Header from "./components/Header/Header";
 import Menu from "./pages/Menu/Menu";
-import Others from "./pages/Others/Others";
+import Others from "./pages/OthersGroceries/OthersGroceries";
 import GroceryShopping from "./pages/GroceryShopping/GroceryShopping";
 
 const App = () => {
