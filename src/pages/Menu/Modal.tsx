@@ -1,7 +1,7 @@
 import React from "react";
+import { Dot, Trash, X } from "lucide-react";
 import { useRecipesContext } from "../../context/recipesContext";
 import { recipes } from "../../content/recipes";
-import { Dot, Trash, X } from "lucide-react";
 
 type IModal = {
   openCell: string | null;

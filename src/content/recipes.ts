@@ -1,5 +1,3 @@
-// category: 'Açougue & Ovos'  'Hortifruti'  'Laticínios'  'Mercearia'  'Molhos'  'Padaria'  'Temperos'
-
 export const recipes = [
   // ============================================= Café e Lanche ================================================
   {

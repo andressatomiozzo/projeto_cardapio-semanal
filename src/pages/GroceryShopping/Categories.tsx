@@ -1,4 +1,3 @@
-import { Eye, EyeOff, Trash } from "lucide-react";
 import React from "react";
 
 type ICategories = {

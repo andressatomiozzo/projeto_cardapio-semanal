@@ -1,6 +1,6 @@
 import React from "react";
+import { ChevronDown, Eye, EyeOff } from "lucide-react";
 import { othersProducts } from "../../content/othersProducts";
-import { ChevronDown, Eye, EyeOff, Trash } from "lucide-react";
 
 const Categories = () => {
   const categories = Object.entries(othersProducts[0]);

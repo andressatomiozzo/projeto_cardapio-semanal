@@ -1,8 +1,6 @@
-import { Sparkles, Trash } from "lucide-react";
 import React from "react";
+import { Sparkles, Trash } from "lucide-react";
 import Button from "../../components/ui/Button";
-import { recipes } from "../../content/recipes";
-import { useRecipesContext } from "../../context/recipesContext";
 import Table from "./Table";
 import Modal from "./Modal";
 

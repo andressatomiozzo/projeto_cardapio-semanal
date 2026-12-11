@@ -1,8 +1,8 @@
 import React from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { useRecipesContext } from "../../context/recipesContext";
 import { recipes } from "../../content/recipes";
 import Categories from "./Categories";
-import { Eye, EyeOff } from "lucide-react";
 
 const GroceryShopping = () => {
   const lista: Record<string, number> = {};
