@@ -1,8 +1,6 @@
-import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { UserProvider } from "./context/recipesContext";
 
-import Testes from "./Testes";
 import Header from "./components/Header/Header";
 import Menu from "./pages/Menu/Menu";
 import Others from "./pages/OthersGroceries/OthersGroceries";
