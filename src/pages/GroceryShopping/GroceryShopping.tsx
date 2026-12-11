@@ -2,10 +2,16 @@ import React from "react";
 import { useRecipesContext } from "../../context/recipesContext";
 import { recipes } from "../../content/recipes";
 import Categories from "./Categories";
+import { Eye, EyeOff } from "lucide-react";
 
 const GroceryShopping = () => {
   const lista: Record<string, number> = {};
   const { cardapio } = useRecipesContext();
+  
+  const [hidden, setHidden] = React.useState(() => JSON.parse(localStorage.getItem("hidden") ?? "false"));
+  React.useEffect(() => {
+    localStorage.setItem("hidden", JSON.stringify(hidden));
+  }, [hidden]);
 
   Object.values(cardapio).forEach((nomeReceita) => {
     const recipe = recipes.find((r) => r.name === nomeReceita);
@@ -26,14 +32,19 @@ const GroceryShopping = () => {
   return (
     <main className="p-4">
       <div className="bg-white px-4 py-2 rounded-xl border border-gray-300">
-        <h2 className="text-xl text-center font-semibold">Lista de compras - Comida</h2>
+        <h2 className="text-xl font-semibold relative">
+          Lista de compras - Comida
+          <button onClick={() => setHidden((prev: false) => !prev)} className="*:size-4 absolute top-0 right-0 p-2">
+            {hidden ? <EyeOff /> : <Eye />}
+          </button>
+        </h2>
 
         {itens.length === 0 && <p>Escolha receitas no cardápio para montar a lista.</p>}
 
-        <Categories category="Açougue & Ovos" itens={itens} />
-        <Categories category="Hortifruti" itens={itens} />
-        <Categories category="Laticínios" itens={itens} />
-        <Categories category="Mercearia" itens={itens} />
+        <Categories category="Açougue & Ovos" itens={itens} hidden={hidden}  />
+        <Categories category="Hortifruti" itens={itens} hidden={hidden}  />
+        <Categories category="Laticínios" itens={itens} hidden={hidden}  />
+        <Categories category="Mercearia" itens={itens} hidden={hidden}  />
       </div>
     </main>
   );

@@ -1,4 +1,4 @@
-import { Trash } from "lucide-react";
+import { Eye, EyeOff, Trash } from "lucide-react";
 import React from "react";
 
 type ICategories = {
@@ -10,6 +10,7 @@ type ICategories = {
     category: string;
   }[];
   category: string;
+  hidden: boolean;
 };
 
 function formatar(qtd: number, un: string) {
@@ -20,15 +21,11 @@ function formatar(qtd: number, un: string) {
   return `${qtd} ${un}`;
 }
 
-const Categories = ({ itens, category }: ICategories) => {
-  const [comprados, setComprados] = React.useState<Record<string, boolean>>({});
-  const [hidden, setHidden] = React.useState<string[]>([]);
-
-  function marcar(chave: string) {
-    setComprados({ ...comprados, [chave]: !comprados[chave] });
-  }
-
+const Categories = ({ itens, category, hidden }: ICategories) => {
   const [closed, setClosed] = React.useState<string[]>([]);
+  const [checkedMenu, setCheckedMenu] = React.useState<string[]>(() =>
+    JSON.parse(localStorage.getItem("checkedMenu") ?? "[]"),
+  );
 
   function toggleCategory(category: string) {
     setClosed(
@@ -39,9 +36,25 @@ const Categories = ({ itens, category }: ICategories) => {
     );
   }
 
+  function toggleItem(id: string) {
+    setCheckedMenu((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+  }
+
+  React.useEffect(() => {
+    localStorage.setItem("checkedMenu", JSON.stringify(checkedMenu));
+  }, [checkedMenu]);
+
+
+  const itensFiltrados = itens.filter((item) => {
+    if (item.category === category) {
+      if (hidden && checkedMenu.includes(`${item.category}-${item.name}`)) return false;
+      return item;
+    }
+  });
+
   return (
     <>
-      {itens.filter((item) => item.category === category).length !== 0 && (
+      {itens.filter((item) => item.category === category && ((!hidden && checkedMenu.includes(`${item.category}-${item.name}`)) || (!checkedMenu.includes(`${item.category}-${item.name}`)))).length !== 0 && (
         <h3 className="mt-4 font-semibold">
           <button
             type="button"
@@ -55,22 +68,20 @@ const Categories = ({ itens, category }: ICategories) => {
       )}
 
       <ul hidden={closed.includes(category)}>
-        {itens
-          .filter((item) => item.category === category)
-          .filter((item) => !hidden.includes(item.name))
-          .map((item) => (
-            <li key={item.chave}>
-              <label className="flex gap-2 items-center py-1 cursor-pointer group">
-                <input type="checkbox" checked={!!comprados[item.chave]} onChange={() => marcar(item.chave)} />
-                <span className="group-has-checked:line-through">
-                  {item.name} ({formatar(item.qtd, item.un)})
-                </span>
-                <button className="ml-auto cursor-pointer" onClick={() => setHidden((prev) => [...prev, item.name])}>
-                  <Trash className="size-4" />
-                </button>
-              </label>
-            </li>
-          ))}
+        {itensFiltrados.map((item) => (
+          <li key={item.chave}>
+            <label className="flex gap-2 items-center py-1 cursor-pointer group">
+              <input
+                type="checkbox"
+                checked={checkedMenu.includes(`${item.category}-${item.name}`)}
+                onChange={() => toggleItem(`${item.category}-${item.name}`)}
+              />
+              <span className="group-has-checked:line-through">
+                {item.name} ({formatar(item.qtd, item.un)})
+              </span>
+            </label>
+          </li>
+        ))}
       </ul>
     </>
   );
