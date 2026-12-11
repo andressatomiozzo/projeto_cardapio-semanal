@@ -45,6 +45,9 @@ const GroceryShopping = () => {
         <Categories category="Hortifruti" itens={itens} hidden={hidden}  />
         <Categories category="Laticínios" itens={itens} hidden={hidden}  />
         <Categories category="Mercearia" itens={itens} hidden={hidden}  />
+        <Categories category="Molhos" itens={itens} hidden={hidden}  />
+        <Categories category="Padaria" itens={itens} hidden={hidden}  />
+        <Categories category="Temperos" itens={itens} hidden={hidden}  />
       </div>
     </main>
   );
