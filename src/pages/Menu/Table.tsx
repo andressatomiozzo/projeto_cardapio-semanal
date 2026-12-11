@@ -11,6 +11,7 @@ const DAYS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const MEALS = [
   { type: "cafe", name: "Café" },
   { type: "almoco", name: "Almoço" },
+  { type: "carbo", name: "Carbo" },
   { type: "lanche", name: "Lanche" },
   { type: "janta", name: "Jantar" },
 ];

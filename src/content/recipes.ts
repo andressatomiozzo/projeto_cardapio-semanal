@@ -80,9 +80,9 @@ export const recipes = [
       { name: "Limão", qtd: 1, un: "un", category: "Hortifruti" },
       { name: "Páprica defumada", qtd: 1, un: "un", category: "Temperos" },
       { name: "Pimenta do reino", qtd: 1, un: "un", category: "Temperos" },
-      { name: "Maionese", qtd: 4, un: "col", category: "Mercearia" },
-      { name: "Mostarda", qtd: 1, un: "col", category: "Mercearia" },
-      { name: "Mel", qtd: 1, un: "col", category: "Mercearia" },
+      { name: "Maionese", qtd: 4, un: "col", category: "Molhos" },
+      { name: "Mostarda", qtd: 1, un: "col", category: "Molhos" },
+      { name: "Mel", qtd: 1, un: "col", category: "Molhos" },
     ],
   },
   {
@@ -98,12 +98,72 @@ export const recipes = [
       { name: "Requeijão", qtd: 25, un: "g", category: "Laticínios" },
     ],
   },
+  {
+    category: "almoco",
+    name: "Strogonof de frango",
+    ingredients: [
+      { name: "Peito de frango", qtd: 500, un: "g", category: "Açougue & Ovos" },
+      { name: "Cebola", qtd: 1, un: "un", category: "Hortifruti" },
+      { name: "Tomate", qtd: 2, un: "un", category: "Hortifruti" },
+      { name: "Maionese", qtd: 1, un: "col", category: "Molhos" },
+      { name: "Mostarda", qtd: 1, un: "col", category: "Molhos" },
+      { name: "ketchup", qtd: 1, un: "col", category: "Molhos" },
+    ],
+  },
+  {
+    category: "almoco",
+    name: "Strogonof de carne",
+    ingredients: [
+      { name: "Coxão duro", qtd: 500, un: "g", category: "Açougue & Ovos" },
+      { name: "Cebola", qtd: 1, un: "un", category: "Hortifruti" },
+      { name: "Tomate", qtd: 2, un: "un", category: "Hortifruti" },
+      { name: "Maionese", qtd: 1, un: "col", category: "Molhos" },
+      { name: "Mostarda", qtd: 1, un: "col", category: "Molhos" },
+      { name: "ketchup", qtd: 1, un: "col", category: "Molhos" },
+    ],
+  },
+  {
+    category: "almoco",
+    name: "Peito de frango com requeijão",
+    ingredients: [
+      { name: "Peito de frango", qtd: 500, un: "g", category: "Açougue & Ovos" },
+      { name: "Chimichurri", qtd: 1, un: "un", category: "Tempero" },
+      { name: "Requeijão", qtd: 2, un: "col", category: "Laticínios" },
+      { name: "Milho", qtd: 1, un: "un", category: "Mercearia" },
+    ],
+  },
+  {
+    category: "almoco",
+    name: "Fricassê",
+    ingredients: [
+      { name: "Peito de frango", qtd: 300, un: "g", category: "Açougue & Ovos" },
+      { name: "Chimichurri", qtd: 1, un: "un", category: "Tempero" },
+      { name: "Requeijão", qtd: 2, un: "col", category: "Laticínios" },
+      { name: "Milho", qtd: 1, un: "un", category: "Mercearia" },
+    ],
+  },
+  // ============================================= Almoço - Carboidrato ================================================
+  {
+    category: "carbo",
+    name: "Arroz",
+    ingredients: [{ name: "Arroz", qtd: 100, un: "g", category: "Mercearia" }],
+  },
+  {
+    category: "carbo",
+    name: "Pure se batata",
+    ingredients: [{ name: "batata", qtd: 7, un: "un", category: "Hortifruti" }],
+  },
+  {
+    category: "carbo",
+    name: "Pure se cenoura",
+    ingredients: [{ name: "cenoura", qtd: 5, un: "un", category: "Hortifruti" }],
+  },
   // ============================================= Almoço / Jantar ================================================
   {
     category: "almoco / jantar",
     name: "Lombo com crosta de alho",
     ingredients: [
-      { name: "Lombo", qtd: 1000, un: "g", category: "Açougue & Ovos" },
+      { name: "Lombo", qtd: 500, un: "g", category: "Açougue & Ovos" },
       { name: "Manteiga", qtd: 2, un: "col", category: "Laticínios" },
       { name: "Farinha de rosca", qtd: 5, un: "col", category: "Mercearia" },
       { name: "Páprica defumada", qtd: 1, un: "un", category: "Temperos" },
@@ -120,10 +180,26 @@ export const recipes = [
       { name: "Páprica defumada", qtd: 1, un: "un", category: "Temperos" },
       { name: "Chimichurri", qtd: 1, un: "un", category: "Temperos" },
       { name: "Mel", qtd: 2, un: "col", category: "Mercearia" },
-      { name: "Mostarda", qtd: 2, un: "col", category: "Mercearia" },
+      { name: "Mostarda", qtd: 2, un: "col", category: "Molhos" },
       { name: "Shoyu", qtd: 2, un: "col", category: "Molhos" },
       { name: "Barbecue", qtd: 2, un: "col", category: "Mercearia" },
     ],
+  },
+  {
+    category: "almoco / jantar",
+    name: "Panqueca - completa",
+    ingredients: [
+      { name: "Carne moída", qtd: 1000, un: "g", category: "Açougue & Ovos" },
+      { name: "Peito de frango", qtd: 1000, un: "g", category: "Açougue & Ovos" },
+      { name: "Cebola", qtd: 2, un: "un", category: "Hortifruti" },
+      { name: "Tomate", qtd: 4, un: "un", category: "Hortifruti" },
+      { name: "Cenoura", qtd: 1, un: "un", category: "Hortifruti" },
+    ],
+  },
+  {
+    category: "almoco / jantar",
+    name: "Panqueca - simples",
+    ingredients: [],
   },
   // ============================================= Jantar ================================================
   {
