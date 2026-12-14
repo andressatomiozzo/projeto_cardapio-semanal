@@ -31,9 +31,9 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
   if (openCell)
     return (
       <div className="absolute top-0 left-0 w-full h-full bg-[#00000055] z-40 flex">
-        <div className="bg-white rounded-md w-80 py-2 px-4 m-auto flex flex-col gap-2">
+        <div className="bg-custom-green-100 rounded-lg w-80 py-2 px-4 m-auto flex flex-col gap-2">
           <div className="flex justify-between items-center">
-            <h2 className="font-semibold">Escolha uma receita</h2>
+            <h2 className="text-custom-green-900 font-semibold text-lg">Escolha uma receita</h2>
             <div className="*:p-2">
               {cardapio[openCell] && (
                 <button onClick={remove}>
@@ -45,16 +45,17 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
               </button>
             </div>
           </div>
-          <ul className="flex flex-col items-center gap-1 mb-2 max-h-80 overflow-y-scroll scrollbar-thin">
+          <ul className="flex flex-col items-center gap-1 mb-2 max-h-80 overflow-y-scroll scrollbar-thin ">
             {option &&
-              option.map((r) => (
-                <li key={r.name} className="w-full py-1 rounded bg-gray-100">
-                  <button onClick={() => escolher(r.name)} className="w-full text-left flex">
-                    <Dot />
-                    {r.name}
-                  </button>
-                </li>
-              ))}
+              option
+                .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))
+                .map((r) => (
+                  <li key={r.name} className="w-full py-1 rounded-lg bg-white  border border-neutral-200">
+                    <button onClick={() => escolher(r.name)} className="w-full text-left flex py-0.5 px-2">
+                      {r.name}
+                    </button>
+                  </li>
+                ))}
           </ul>
         </div>
       </div>

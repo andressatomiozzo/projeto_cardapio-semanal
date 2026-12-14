@@ -2,6 +2,7 @@
 
 @theme {
   --breakpoint-xs: 30rem;
+  --color-custom-green-50: #fafcfa;
   --color-custom-green-100: #f6f9f6;
   --color-custom-green-200: #e8f2ec;
   --color-custom-green-300: #a7bfb5;
@@ -9,7 +10,7 @@
   --color-custom-green-900: #2c4037;
   --color-custom-terracotta-100: #fff7f2;
   --color-custom-terracotta-300: #e5d0c5;
-  --color-custom-terracotta-700: #9D5F39;
+  --color-custom-terracotta-700: #9d5f39;
 }
 
 @layer base {

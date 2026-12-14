@@ -48,7 +48,7 @@ const Table = ({ setOpenCell }: ITable) => {
                   <td key={key}>
                     <button
                       onClick={() => setOpenCell(key)}
-                      className={`text-center p-1 py-2 rounded-md cursor-pointer w-full border ${receita ? "text-custom-terracotta-700 bg-custom-terracotta-100 border-custom-terracotta-300" : "border-dashed text-custom-green-900 bg-custom-green-100 border-custom-green-500"}`}
+                      className={`text-center p-1 py-2 rounded-md cursor-pointer w-full border ${receita ? "text-custom-green-900 bg-custom-green-50 border-custom-green-300" : "border-dashed text-custom-green-500 bg-custom-green-100 border-custom-green-500"}`}
                     >
                       {receita ? receita.name : "+"}
                     </button>
