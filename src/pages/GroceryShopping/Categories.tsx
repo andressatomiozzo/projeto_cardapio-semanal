@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronLeft, type LucideIcon } from "lucide-react";
 import React from "react";
 
 type ICategories = {
@@ -10,6 +11,7 @@ type ICategories = {
   }[];
   category: string;
   hidden: boolean;
+  icon: LucideIcon;
 };
 
 function formatar(qtd: number, un: string) {
@@ -20,7 +22,7 @@ function formatar(qtd: number, un: string) {
   return `${qtd} ${un}`;
 }
 
-const Categories = ({ itens, category, hidden }: ICategories) => {
+const Categories = ({ itens, category, hidden, icon: Icon }: ICategories) => {
   const [closed, setClosed] = React.useState<string[]>([]);
   const [checkedMenu, setCheckedMenu] = React.useState<string[]>(() =>
     JSON.parse(localStorage.getItem("checkedMenu") ?? "[]"),
@@ -54,22 +56,26 @@ const Categories = ({ itens, category, hidden }: ICategories) => {
   return (
     <>
       {itens.filter((item) => item.category === category && ((!hidden && checkedMenu.includes(`${item.category}-${item.name}`)) || (!checkedMenu.includes(`${item.category}-${item.name}`)))).length !== 0 && (
-        <h3 className="mt-4 font-semibold">
+        <h3 className="mt-4 font-semibold mb-1">
           <button
             type="button"
-            className="cursor-pointer capitalize w-full text-left"
+            className="cursor-pointer capitalize w-full flex justify-between items-center text-left"
             aria-expanded={!closed.includes(category)}
             onClick={() => toggleCategory(category)}
           >
-            {category}
+            <span className="flex items-center gap-2">
+              <Icon className="size-4"/>
+              {category}
+            </span>
+            {closed.includes(category) ? <ChevronDown className="size-4" /> : <ChevronLeft className="size-4" />}
           </button>
         </h3>
       )}
 
-      <ul hidden={closed.includes(category)}>
+      <ul hidden={closed.includes(category)} className="rounded-xl border border-neutral-300 overflow-hidden">
         {itensFiltrados.map((item) => (
-          <li key={item.chave}>
-            <label className="flex gap-2 items-center py-1 cursor-pointer group">
+          <li key={item.chave} className="py-1 px-2 odd:bg-white even:bg-custom-green-100 border-t first:border-0 border-neutral-300">
+            <label className="flex gap-2 items-center cursor-pointer group ">
               <input
                 type="checkbox"
                 checked={checkedMenu.includes(`${item.category}-${item.name}`)}

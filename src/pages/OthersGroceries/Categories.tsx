@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronDown, Eye, EyeOff } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { othersProducts } from "../../content/othersProducts";
 
 const Categories = () => {
@@ -38,31 +38,36 @@ const Categories = () => {
       </button>
       {categories.map(([category, items]) => (
         <div key={category} className="my-2">
-          {items.filter((item) => !checked.includes(`${category}-${item}`)).length === 0 && hidden ? null : 
-          <h3 className="font-semibold capitalize">
-            <button
-              type="button"
-              className="cursor-pointer capitalize w-full text-left flex items-center justify-between"
-              aria-expanded={!closed.includes(category)}
-              onClick={() => toggleCategory(category)}
-              style={{
-                textDecoration:
-                  items.filter((item) => !checked.includes(`${category}-${item}`)).length === 0
-                    ? "line-through"
-                    : "none",
-              }}
-            >
-              {category}
-              <ChevronDown className="size-4" />
-            </button>
-          </h3>}
+          {items.filter((item) => !checked.includes(`${category}-${item}`)).length === 0 && hidden ? null : (
+            <h3 className="font-semibold capitalize">
+              <button
+                type="button"
+                className="text-black cursor-pointer capitalize w-full mb-1 text-left flex items-center justify-between"
+                aria-expanded={!closed.includes(category)}
+                onClick={() => toggleCategory(category)}
+                style={{
+                  textDecoration:
+                    items.filter((item) => !checked.includes(`${category}-${item}`)).length === 0
+                      ? "line-through"
+                      : "none",
+                }}
+              >
+                {category}
+                {closed.includes(category) ? <ChevronDown className="size-4" /> : <ChevronLeft className="size-4" />}
+                
+              </button>
+            </h3>
+          )}
 
-          <ul hidden={closed.includes(category)}>
+          <ul hidden={closed.includes(category)} className="rounded-xl border border-neutral-300 overflow-hidden">
             {hidden
               ? items
                   .filter((item) => !checked.includes(`${category}-${item}`))
                   .map((item) => (
-                    <li key={item} className="flex gap-2 items-center py-1">
+                    <li
+                      key={item}
+                      className="flex gap-2 items-center py-1 px-2 odd:bg-white even:bg-custom-green-100 border-t first:border-0 border-neutral-300"
+                    >
                       <label className="flex gap-2 items-center cursor-pointer group">
                         <input
                           type="checkbox"
@@ -74,7 +79,10 @@ const Categories = () => {
                     </li>
                   ))
               : items.map((item) => (
-                  <li key={item} className="flex gap-2 items-center py-1">
+                  <li
+                    key={item}
+                    className="flex gap-2 items-center py-1 px-2 odd:bg-white even:bg-custom-green-100 border-t first:border-0 border-neutral-300"
+                  >
                     <label className="flex gap-2 items-center cursor-pointer group">
                       <input
                         type="checkbox"

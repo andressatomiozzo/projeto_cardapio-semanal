@@ -5,7 +5,7 @@ const OthersGroceries = () => {
 
   return (
     <main className="p-4">
-      <div className="bg-white px-4 py-2 rounded-xl border border-gray-300 relative">
+      <div className="bg-white text-custom-green-900  px-4 py-2 rounded-xl border border-gray-300 relative">
         <h2 className="text-xl font-semibold">Lista de compras - Variados</h2>
         <Categories/>
       </div>
