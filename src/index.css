@@ -14,9 +14,8 @@
 }
 
 @layer base {
-  main > *,
-  header > * {
-    max-width: 1500px;
+  .customContainer {
+    max-width: 95rem;
     width: 100%;
     margin: 0px auto;
   }

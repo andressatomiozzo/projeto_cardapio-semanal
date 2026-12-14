@@ -30,7 +30,7 @@ const GroceryShopping = () => {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <main className="p-4">
+    <main className="customContainer p-4">
       <div className="bg-white px-4 py-2 rounded-xl border border-gray-300">
         <h2 className="text-xl text-custom-green-900 font-semibold relative">
           Lista de compras - Comida

@@ -100,7 +100,7 @@ export const recipes = [
   },
   {
     category: "almoco",
-    name: "Strogonof de frango",
+    name: "Strogonoff de frango",
     ingredients: [
       { name: "Peito de frango", qtd: 500, un: "g", category: "Açougue & Ovos" },
       { name: "Cebola", qtd: 1, un: "un", category: "Hortifruti" },
@@ -112,7 +112,7 @@ export const recipes = [
   },
   {
     category: "almoco",
-    name: "Strogonof de carne",
+    name: "Strogonoff de carne",
     ingredients: [
       { name: "Coxão duro", qtd: 500, un: "g", category: "Açougue & Ovos" },
       { name: "Cebola", qtd: 1, un: "un", category: "Hortifruti" },
@@ -150,7 +150,7 @@ export const recipes = [
   },
   {
     category: "carbo",
-    name: "Pure de batata",
+    name: "Purê de batata",
     ingredients: [{ name: "batata", qtd: 7, un: "un", category: "Hortifruti" }],
   },
   {
@@ -160,7 +160,7 @@ export const recipes = [
   },
   {
     category: "carbo",
-    name: "Pure de cenoura",
+    name: "Purê de cenoura",
     ingredients: [{ name: "Cenoura", qtd: 3, un: "un", category: "Hortifruti" }],
   },
   // ============================================= Almoço / Jantar ================================================

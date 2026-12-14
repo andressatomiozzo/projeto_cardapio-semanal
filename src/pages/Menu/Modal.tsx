@@ -30,7 +30,7 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
   }
   if (openCell)
     return (
-      <div className="absolute top-0 left-0 w-full h-full bg-[#00000055] z-40 flex">
+      <div className="absolute top-0 left-0 right-0 w-full h-full bg-[#00000055] z-40 flex">
         <div className="bg-custom-green-100 rounded-lg w-80 py-2 px-4 m-auto flex flex-col gap-2">
           <div className="flex justify-between items-center">
             <h2 className="text-custom-green-900 font-semibold text-lg">Escolha uma receita</h2>
@@ -50,8 +50,11 @@ const Modal = ({ openCell, setOpenCell }: IModal) => {
               option
                 .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))
                 .map((r) => (
-                  <li key={r.name} className="w-full py-1 rounded-lg bg-white  border border-neutral-200">
-                    <button onClick={() => escolher(r.name)} className="w-full text-left flex py-0.5 px-2">
+                  <li key={r.name} className="w-full py-1 rounded-lg bg-white  border border-neutral-200 ">
+                    <button
+                      onClick={() => escolher(r.name)}
+                      className="w-full text-left flex py-0.5 px-2 cursor-pointer"
+                    >
                       {r.name}
                     </button>
                   </li>
