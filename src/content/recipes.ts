@@ -107,7 +107,7 @@ export const recipes = [
       { name: "Tomate", qtd: 2, un: "un", category: "Hortifruti" },
       { name: "Maionese", qtd: 1, un: "col", category: "Molhos" },
       { name: "Mostarda", qtd: 1, un: "col", category: "Molhos" },
-      { name: "ketchup", qtd: 1, un: "col", category: "Molhos" },
+      { name: "Ketchup", qtd: 1, un: "col", category: "Molhos" },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const recipes = [
       { name: "Tomate", qtd: 2, un: "un", category: "Hortifruti" },
       { name: "Maionese", qtd: 1, un: "col", category: "Molhos" },
       { name: "Mostarda", qtd: 1, un: "col", category: "Molhos" },
-      { name: "ketchup", qtd: 1, un: "col", category: "Molhos" },
+      { name: "Ketchup", qtd: 1, un: "col", category: "Molhos" },
     ],
   },
   {
@@ -150,13 +150,18 @@ export const recipes = [
   },
   {
     category: "carbo",
-    name: "Pure se batata",
+    name: "Pure de batata",
     ingredients: [{ name: "batata", qtd: 7, un: "un", category: "Hortifruti" }],
   },
   {
     category: "carbo",
-    name: "Pure se cenoura",
-    ingredients: [{ name: "cenoura", qtd: 5, un: "un", category: "Hortifruti" }],
+    name: "Salada de batata",
+    ingredients: [{ name: "batata", qtd: 4, un: "un", category: "Hortifruti" }],
+  },
+  {
+    category: "carbo",
+    name: "Pure de cenoura",
+    ingredients: [{ name: "Cenoura", qtd: 3, un: "un", category: "Hortifruti" }],
   },
   // ============================================= Almoço / Jantar ================================================
   {
